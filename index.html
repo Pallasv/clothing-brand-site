@@ -1,0 +1,353 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>??? — Clothing Brand</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #f5f4f0;
+            color: #171717;
+        }
+
+        header {
+            height: 80px;
+            padding: 0 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f5f4f0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: 5px;
+        }
+
+        nav {
+            display: flex;
+            gap: 35px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #171717;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .cart {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .hero {
+            height: 85vh;
+            background:
+                linear-gradient(rgba(0,0,0,.25), rgba(0,0,0,.4)),
+                center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero p {
+            font-size: 12px;
+            letter-spacing: 5px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(45px, 9vw, 100px);
+            font-weight: 800;
+            letter-spacing: 8px;
+        }
+
+        .hero a {
+            margin-top: 30px;
+            padding: 16px 35px;
+            background: white;
+            color: black;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            transition: .3s;
+        }
+
+        .hero a:hover {
+            background: black;
+            color: white;
+        }
+
+        .section {
+            padding: 90px 7%;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 45px;
+        }
+
+        .section-heading h2 {
+            font-size: 30px;
+            letter-spacing: 3px;
+        }
+
+        .section-heading span {
+            font-size: 11px;
+            letter-spacing: 2px;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .product img {
+            width: 100%;
+            height: 430px;
+            object-fit: cover;
+            display: block;
+            transition: .4s;
+        }
+
+        .product {
+            overflow: hidden;
+        }
+
+        .product:hover img {
+            transform: scale(1.04);
+        }
+
+        .product-info {
+            padding: 18px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .product-info h3 {
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        .product-info p {
+            font-size: 13px;
+        }
+
+        .add {
+            background: #171717;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            cursor: pointer;
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+
+        .add:hover {
+            background: #555;
+        }
+
+        .about {
+            background: #171717;
+            color: white;
+            text-align: center;
+            padding: 110px 15%;
+        }
+
+        .about h2 {
+            font-size: 38px;
+            letter-spacing: 5px;
+            margin-bottom: 25px;
+        }
+
+        .about p {
+            color: #aaa;
+            font-size: 14px;
+            line-height: 2;
+        }
+
+        footer {
+            padding: 35px 7%;
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        @media(max-width: 768px) {
+            header {
+                padding: 0 5%;
+            }
+
+            nav {
+                gap: 12px;
+            }
+
+            nav a {
+                font-size: 9px;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            .products {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+
+            .product img {
+                height: 270px;
+            }
+
+            .section {
+                padding: 60px 5%;
+            }
+
+            .section-heading h2 {
+                font-size: 21px;
+            }
+
+            .about {
+                padding: 80px 8%;
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+        }
+
+        @media(max-width: 420px) {
+            .products {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">???
+        .</div>
+
+        <nav>
+            <a href="#home">HOME</a>
+            <a href="#shop">SHOP</a>
+            <a href="#about">ABOUT</a>
+        </nav>
+
+        <div class="cart">
+            CART (<span id="cart-count">0</span>)
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <p>NEW COLLECTION 2026</p>
+        <h1>???</h1>
+        <p>NOT MADE TO FOLLOW.</p>  
+        <a href="#shop">DISCOVER COLLECTION</a>
+    </section>
+
+    <section class="section" id="shop">
+
+        <div class="section-heading">
+            <h2>NEW ARRIVALS</h2>
+            <span>COLLECTION 01 / 2026</span>
+        </div>
+
+        <div class="products">
+
+            <div class="product">
+                <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=700" alt="White T-shirt">
+                <div class="product-info">
+                    <h3>ESSENTIAL TEE</h3>
+                    <p>€35</p>
+                </div>
+                <button class="add" onclick="addToCart()">ADD TO CART</button>
+            </div>
+
+            <div class="product">
+                <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=700" alt="Jacket">
+                <div class="product-info">
+                    <h3>URBAN JACKET</h3>
+                    <p>€89</p>
+                </div>
+                <button class="add" onclick="addToCart()">ADD TO CART</button>
+            </div>
+
+            <div class="product">
+                <img src="https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?w=700" alt="Hoodie">
+                <div class="product-info">
+                    <h3>OVERSIZED HOODIE</h3>
+                    <p>€65</p>
+                </div>
+                <button class="add" onclick="addToCart()">ADD TO CART</button>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <h2>MORE THAN CLOTHING.</h2>
+
+        <p>
+             is a new generation clothing brand.
+            Minimal design, premium aesthetics and
+            timeless pieces. We don't follow trends.
+            We create our own identity.
+        </p>
+    </section>
+
+    <footer>
+        <p>© 2026  ALL RIGHTS RESERVED.</p>
+        <p>INSTAGRAM · CONTACT · PRIVACY POLICY</p>
+    </footer>
+
+    <script>
+        let cartCount = 0;
+
+        function addToCart() {
+            cartCount++;
+            document.getElementById("cart-count").textContent = cartCount;
+            alert("Product added to cart!");
+        }
+    </script>
+
+</body>
+</html>
